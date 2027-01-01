@@ -1,10 +1,13 @@
-﻿import Computer from './Computer.jsx';
+﻿import About from './About.jsx';
+import Computer from './Computer.jsx';
 import { useState } from 'react';
 import { work, about, services, email, instagram } from './content.js';
 
 export default function Panel({ id, onBack }) {
   const [tab, setTab] = useState('Work');
   if (id === 'work') return <Computer onBack={onBack} />;
+
+  if (id === 'about') return <About onBack={onBack} />;
 
   return (
     <div className="panel">
@@ -37,4 +40,5 @@ export default function Panel({ id, onBack }) {
     </div>
   );
 }
+
 

@@ -93,3 +93,5 @@
 @keyframes blipg { 0% { box-shadow:0 0 0 0 #ffffffcc; } 100% { box-shadow:0 0 0 8px #ffffff00; } }
 
 .room .spot::after { margin-right:12px; }
+
+.room .spot { column-gap:6px; }
