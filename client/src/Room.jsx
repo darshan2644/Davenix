@@ -1,6 +1,16 @@
 ﻿import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import './room.css';
+import './hot.css';
+import Panel from './Panel.jsx';
+
+// x, y = position on room.jpg (2576 x 1288 grid), view = zoom width in degrees
+const SPOTS = [
+  { id: 'work', label: 'My work', x: 1287, y: 672, view: 40 },
+  { id: 'about', label: 'About me', x: 897, y: 685, view: 32 },
+  { id: 'services', label: 'Services', x: 1880, y: 610, view: 48 },
+  { id: 'contact', label: 'Contact', x: 1950, y: 830, view: 40 },
+].map(s => ({ ...s, yaw: Math.PI / 2 - (s.x / 2576 - 0.5) * Math.PI * 2, pitch: (0.5 - s.y / 1288) * Math.PI }));
 
 export default function Room() {
   const box = useRef(null);
@@ -8,6 +18,9 @@ export default function Room() {
   const [screen, setScreen] = useState('welcome');
   const [ready, setReady] = useState(false);
   const [error, setError] = useState(false);
+  const [panel, setPanel] = useState(null);
+  const spots = useRef({});
+  const api = useRef({});
 
   function enter() {
     stage.current = 'flying';
@@ -43,7 +56,7 @@ export default function Room() {
       renderer.setSize(el.clientWidth, el.clientHeight);
     };
     const down = e => {
-      if (stage.current !== 'room') return;
+      if (stage.current !== 'room' || e.target.closest('button')) return;
       last = [e.clientX, e.clientY];
       el.setPointerCapture(e.pointerId);
     };
@@ -62,6 +75,26 @@ export default function Room() {
     el.addEventListener('pointercancel', up);
     window.addEventListener('resize', resize);
     resize();
+
+    let zoom = null, home = null;
+    const point = new THREE.Vector3();
+    const go = (to, done) => {
+      const turn = Math.atan2(Math.sin(to.yaw - yaw), Math.cos(to.yaw - yaw));
+      zoom = { from: { yaw, pitch, fov: camera.fov }, to: { ...to, yaw: yaw + turn }, start: performance.now(), done };
+      stage.current = 'zoom';
+      last = null;
+      setScreen('zoom');
+    };
+    api.current.open = s => {
+      home = { yaw, pitch, fov: baseFov };
+      const wide = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(s.view) / 2) / camera.aspect);
+      const fov = Math.min(Math.max(THREE.MathUtils.radToDeg(wide), 28), 70);
+      go({ yaw: s.yaw, pitch: s.pitch, fov }, () => { stage.current = 'panel'; setPanel(s.id); });
+    };
+    api.current.back = () => {
+      setPanel(null);
+      go(home, () => { toYaw = yaw; toPitch = pitch; stage.current = 'room'; setScreen('room'); });
+    };
 
     renderer.setAnimationLoop(time => {
       let fov = baseFov;
@@ -84,6 +117,14 @@ export default function Room() {
           stage.current = 'room';
           setScreen('room');
         }
+      } else if (stage.current === 'zoom') {
+        const k = calm ? 1 : Math.min(Math.max((time - zoom.start) / 1200, 0), 1);
+        yaw = mix(zoom.from.yaw, zoom.to.yaw, ease(k));
+        pitch = mix(zoom.from.pitch, zoom.to.pitch, ease(k));
+        fov = mix(zoom.from.fov, zoom.to.fov, ease(k));
+        if (k === 1) zoom.done();
+      } else if (stage.current === 'panel') {
+        fov = zoom.to.fov;
       } else {
         yaw += (toYaw - yaw) * 0.15;
         pitch += (toPitch - pitch) * 0.15;
@@ -98,6 +139,14 @@ export default function Room() {
         Math.sin(Math.PI * t2) * 0.09
       );
       renderer.render(scene, camera);
+      SPOTS.forEach(s => {
+        const b = spots.current[s.id];
+        if (!b) return;
+        point.set(-Math.sin(s.yaw) * Math.cos(s.pitch), Math.sin(s.pitch), -Math.cos(s.yaw) * Math.cos(s.pitch)).project(camera);
+        const show = stage.current === 'room' && point.z < 1;
+        b.style.display = show ? 'block' : 'none';
+        if (show) b.style.transform = `translate(${(point.x + 1) / 2 * el.clientWidth}px, ${(1 - point.y) / 2 * el.clientHeight}px) translate(-50%, -50%)`;
+      });
     });
 
     return () => {
@@ -124,7 +173,13 @@ export default function Room() {
         </div>
       )}
       {screen === 'room' && <div className="rw-hint">Drag to look around</div>}
+      {SPOTS.map(s => (
+        <button key={s.id} className="spot" ref={b => { spots.current[s.id] = b; }} onClick={() => api.current.open(s)}>{s.label}</button>
+      ))}
+      {panel && <Panel id={panel} onBack={() => api.current.back()} />}
     </div>
   );
 }
+
+
 

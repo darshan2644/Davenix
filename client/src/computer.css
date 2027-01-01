@@ -1,0 +1,74 @@
+﻿.pc { position:absolute; inset:0; pointer-events:auto; display:grid; place-items:center; padding:60px 12px 12px; background:#000c; animation:rwin .4s both; }
+.pc-back { position:absolute; top:16px; left:16px; border:0; background:none; color:#fff; font:700 14px 'Trebuchet MS', sans-serif; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; }
+.pc-screen { position:relative; isolation:isolate; width:min(1180px,100%); height:min(700px,100%); overflow:hidden; display:flex; flex-direction:column; border:8px solid #17181b; border-radius:16px; background:#0c0d10; color:#f2f3f5; font:14px 'Trebuchet MS', sans-serif; animation:screenon .6s .1s both; }
+.pc-screen button { border:0; background:none; color:inherit; font:inherit; cursor:pointer; }
+.pc-boot { position:absolute; inset:0; z-index:5; display:grid; place-content:center; justify-items:center; gap:20px; background:#0c0d10; pointer-events:none; animation:bootout .4s 1.2s forwards; }
+.pc-boot img { width:190px; } .pc-boot i { width:160px; height:2px; background:#fff; transform-origin:left; animation:load .9s .3s both; }
+.pc-bg { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+.pc-bg b { position:absolute; width:320px; height:320px; border-radius:50%; background:radial-gradient(#ffffff1f,transparent 70%); animation:drift 12s ease-in-out infinite alternate; }
+.pc-bg b:nth-child(2) { right:0; top:20%; animation-delay:-4s; } .pc-bg b:nth-child(3) { left:35%; bottom:-120px; animation-delay:-8s; }
+.pc-bg img { position:absolute; right:-20px; bottom:-30px; height:52%; opacity:.22; animation:drift 5s ease-in-out infinite alternate; }
+.pc-screen header { display:flex; align-items:center; gap:18px; padding:10px 16px; border-bottom:1px solid #ffffff1a; }
+.pc-screen header img { width:90px; }
+.pc-screen nav { display:flex; gap:8px; overflow-x:auto; }
+.pc-screen nav button { white-space:nowrap; padding:6px 14px; border-radius:20px; background:#ffffff12; }
+.pc-screen nav .on { background:#f2f3f5; color:#0c0d10; }
+.pc-home { flex:1; min-height:0; display:flex; flex-direction:column; gap:14px; padding:14px; overflow:auto; }
+.pc-top { flex:1; min-height:220px; display:grid; grid-template-columns:1fr 240px; grid-template-rows:100%; gap:14px; }
+.pc-player { position:relative; min-height:0; overflow:hidden; border-radius:12px; background:#000; cursor:pointer; animation:rwin .6s both; }
+.pc-player video, .pc-player img { position:absolute; width:100%; height:100%; object-fit:contain; }
+.pc-player span { position:absolute; left:12px; bottom:10px; text-shadow:0 1px 6px #000; }
+.pc-top ul { list-style:none; margin:0; padding:0; overflow:auto; }
+.pc-screen li button { width:100%; display:grid; text-align:left; padding:8px 10px; border-left:2px solid transparent; }
+.pc-screen li .on { border-color:#fff; background:#ffffff14; } li small { color:#9a9fa8; }
+.pc-rail { flex:none; overflow:hidden; }
+.pc-rail > div { display:flex; width:max-content; animation:rail 30s linear infinite; }
+.pc-rail:hover > div { animation-play-state:paused; }
+.pc-screen .pc-rail button { position:relative; width:160px; height:112px; margin-right:12px; padding:10px; overflow:hidden; display:flex; align-items:flex-end; border-radius:12px; background:linear-gradient(140deg,#4a4e57,#17181b); font-weight:700; text-shadow:0 1px 8px #000; isolation:isolate; }
+.pc-rail img { position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; }
+.pc-grid { flex:1; min-height:0; overflow:auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); align-content:start; gap:14px; padding:16px; }
+.pc-grid p { grid-column:1 / -1; text-align:center; color:#9a9fa8; }
+.pc-grid button { display:grid; gap:8px; padding:0; animation:popin .4s both; }
+.pc-grid img, .pc-grid video { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:10px; }
+.pc-view { position:absolute; inset:0; z-index:4; display:grid; grid-template:100% / 100%; padding:16px; background:#0c0d10; animation:popin .3s both; }
+.pc-view img, .pc-view video { width:100%; height:100%; min-height:0; object-fit:contain; }
+@media (max-width:700px) { .pc-screen header img { display:none; } .pc-top { grid-template-columns:1fr; } .pc-top ul { display:none; } }
+@keyframes screenon { from { transform:scale(.25,.02); filter:brightness(5); } }
+@keyframes bootout { to { opacity:0; visibility:hidden; } }
+@keyframes load { from { transform:scaleX(0); } }
+@keyframes popin { from { opacity:0; scale:.8; } }
+@keyframes drift { to { translate:40px -30px; } }
+@keyframes rail { to { transform:translateX(-50%); } }
+
+.room .pc { z-index:6; }
+
+/* ===== phone layout ===== */
+@media (max-width:700px) {
+  .pc { padding:0; display:block; background:#0c0d10; }
+  .pc-back { z-index:7; top:calc(14px + env(safe-area-inset-top)); left:14px; font-size:12px; }
+  .pc-screen { width:100%; height:100%; border:0; border-radius:0; padding-top:calc(48px + env(safe-area-inset-top)); }
+  .pc-screen header { flex:none; padding:8px 0; }
+  .pc-screen nav { width:100%; padding:0 14px; scrollbar-width:none; }
+  .pc-screen nav::-webkit-scrollbar { display:none; }
+  .pc-screen nav button { flex:none; padding:7px 15px; font-size:13px; }
+
+  .pc-home { gap:18px; padding:14px 14px calc(20px + env(safe-area-inset-bottom)); }
+  .pc-top { flex:none; min-height:0; grid-template-rows:auto; }
+  .pc-player { aspect-ratio:16/9; width:100%; }
+  .pc-player span { font-size:12px; left:10px; bottom:6px; }
+
+  .pc-rail { overflow:visible; }
+  .pc-rail > div { display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; animation:none; }
+  .pc-screen .pc-rail button { width:100%; height:96px; margin:0; flex-direction:column; align-items:flex-start; justify-content:space-between; padding:14px; border:1px solid #ffffff1f; text-align:left; animation:popin .4s both; }
+  .pc-screen .pc-rail button:nth-child(n+7) { display:none; }
+  .pc-rail button::before { font-size:24px; line-height:1; color:#d5d8dc; }
+  .pc-rail button:nth-child(1)::before { content:'\25B6'; }
+  .pc-rail button:nth-child(2)::before { content:'\2702\FE0E'; }
+  .pc-rail button:nth-child(3)::before { content:'\25CE'; }
+  .pc-rail button:nth-child(4)::before { content:'\25A4'; }
+  .pc-rail button:nth-child(5)::before { content:'\2709\FE0E'; }
+  .pc-rail button:nth-child(6)::before { content:'\2726'; }
+
+  .pc-grid { grid-template-columns:1fr 1fr; gap:10px; padding:14px; }
+  .pc-view { padding:8px; padding-top:calc(52px + env(safe-area-inset-top)); }
+}
