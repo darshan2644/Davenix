@@ -1,0 +1,23 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap');
+.ct { position:absolute; inset:0; display:grid; place-items:center; padding:60px 14px 16px; background:#140a06b3; animation:rwin .4s both; }
+.ct-back { color:#fff; z-index:2; }
+.ct-card { display:grid; grid-template-columns:.9fr 1.1fr; width:min(860px,100%); max-height:100%; overflow:auto; border-radius:24px; background:#fffaf3; color:#2d1d16; font:400 15px/1.5 'Outfit', sans-serif; box-shadow:0 30px 80px #000a; animation:ctin .6s cubic-bezier(.2,.9,.3,1.1) both; }
+.ct-card aside { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:14px; padding:36px; background:radial-gradient(circle at 0 100%,#c8693c66,transparent 60%), #1b110d; color:#fff6ea; animation:ctl .6s .25s both; }
+.ct-card aside img { width:170px; margin-bottom:14px; }
+.ct-card h2 { margin:0; font-size:34px; line-height:1.15; }
+.ct-card aside p { margin:0 0 14px; font-weight:300; opacity:.8; }
+.ct-card aside a { color:#ffcf9a; text-decoration:none; overflow-wrap:anywhere; }
+.ct-card form, .ct-done { display:grid; align-content:center; gap:12px; padding:32px; animation:ctr .6s .35s both; }
+.ct-card input, .ct-card textarea { width:100%; min-width:0; resize:none; padding:12px 14px; border:1px solid #2d1d1622; border-radius:12px; background:#fff; color:inherit; font:16px 'Outfit', sans-serif; user-select:text; }
+.ct-card input:focus, .ct-card textarea:focus { outline:2px solid #c8693c; border-color:transparent; }
+.ct-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.ct-chips button { padding:6px 14px; border:1px solid #2d1d1633; border-radius:30px; background:none; color:inherit; font:inherit; cursor:pointer; }
+.ct-chips .on { background:#2d1d16; color:#fff; }
+.ct-send { padding:13px; border:0; border-radius:12px; background:#c8693c; color:#fff; font:700 16px 'Outfit', sans-serif; cursor:pointer; }
+.ct-card .ct-trap { position:absolute; left:-9999px; width:1px; }
+.ct-error { margin:0; color:#b3261e; }
+.ct-done { text-align:center; }
+@media (max-width:700px) { .ct-card { grid-template-columns:1fr; align-content:start; } .ct-card aside { align-items:center; text-align:center; padding:20px; gap:6px; } .ct-card aside img { width:120px; margin:0; } .ct-card aside p { display:none; } .ct-card h2 { font-size:22px; } .ct-card form { padding:18px; } }
+@keyframes ctin { from { opacity:0; scale:.7; translate:0 60px; } }
+@keyframes ctl { from { opacity:0; translate:-50px 0; } }
+@keyframes ctr { from { opacity:0; translate:50px 0; } }

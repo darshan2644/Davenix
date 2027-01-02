@@ -1,4 +1,6 @@
-﻿import About from './About.jsx';
+﻿import Contact from './Contact.jsx';
+import Services from './Services.jsx';
+import About from './About.jsx';
 import Computer from './Computer.jsx';
 import { useState } from 'react';
 import { work, about, services, email, instagram } from './content.js';
@@ -8,6 +10,10 @@ export default function Panel({ id, onBack }) {
   if (id === 'work') return <Computer onBack={onBack} />;
 
   if (id === 'about') return <About onBack={onBack} />;
+
+  if (id === 'services') return <Services onBack={onBack} />;
+
+  if (id === 'contact') return <Contact onBack={onBack} />;
 
   return (
     <div className="panel">
@@ -40,5 +46,7 @@ export default function Panel({ id, onBack }) {
     </div>
   );
 }
+
+
 
 
