@@ -10,9 +10,11 @@ export default function Computer({ onBack }) {
   const [view, setView] = useState(null);
   const [missing, setMissing] = useState({});
   const [n, setN] = useState(0);
+  const [added, setAdded] = useState([]);
+  useEffect(() => { fetch('/api/works').then(r => (r.ok ? r.json() : [])).then(setAdded).catch(() => {}); }, []);
   const skip = file => setMissing(m => ({ ...m, [file]: true }));
 
-  const all = names.flatMap(k => work[k].map(w => ({ ...w, cat: k }))).filter(w => !missing[w.file]);
+  const all = names.flatMap(k => [...added.filter(w => w.category === k), ...work[k]].map(w => ({ ...w, cat: k }))).filter(w => !missing[w.file]);
   const now = all.length ? all[n % all.length] : null;
   const next = () => setN(i => i + 1);
   const items = folder ? all.filter(w => w.cat === folder) : [];
@@ -93,3 +95,4 @@ export default function Computer({ onBack }) {
     </div>
   );
 }
+
